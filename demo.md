@@ -5,20 +5,22 @@
 
 MODUL I MEMBUAT FORMAT PENDAHULUAN
 
-**Tujuan**
+# Tujuan {-}
 
 1. Mampu mengetahui …
 2. Mampu menentukan …
 3. Mampu melakukan …
 4. dst.
 
-**Tugas Pendahuluan**
+# Tugas Pendahuluan {-}
 
 1. Jelaskan …
 2. Sebutkan …
 3. dst.
 
-**Jawaban**
+# Jawaban {-}
+
+\newpage
 
 # Judul
 
@@ -86,6 +88,8 @@ int main(){
 
 Kode Program 3.1 merupakan contoh penyisipan kode program. Kode program dibungkus dengan 1 _cell table_ melalui menu _insert table_. Selanjutnya diberi _insert caption_ pada menu _references_ dan penjelasan kode program di bawahnya. Selanjutnya jika ingin menambahkan kode program berikan _paragraph_ penjelasan sedikit dahulu. Untuk penulisan kode program menggunakan jenis _font_ Courier New dengan _font size_ 10 dan _line spacing_ 1,0.
 
-# DAFTAR PUSTAKA
+\newpage
+
+# DAFTAR PUSTAKA {-.center}
 
 Menggunakan APA style …

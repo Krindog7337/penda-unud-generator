@@ -69,6 +69,9 @@ NEW_STYLES = {
     # unnumbered level-1 heading (e.g. `# DAFTAR PUSTAKA {-}`): same as Heading1 without number or indent
     "Heading1Unnumbered": """<w:style w:type="paragraph" w:customStyle="1" w:styleId="Heading1Unnumbered"><w:name w:val="Heading 1 Unnumbered"/><w:basedOn w:val="Heading1"/><w:next w:val="Normal"/><w:qFormat/>
 <w:pPr><w:numPr><w:numId w:val="0"/></w:numPr><w:ind w:left="0" w:hanging="0"/></w:pPr></w:style>""",
+    # alignment variants of the unnumbered heading: `# DAFTAR PUSTAKA {- .center}` / `{- .left}`
+    "Heading1UnnumberedCenter": """<w:style w:type="paragraph" w:customStyle="1" w:styleId="Heading1UnnumberedCenter"><w:name w:val="Heading 1 Unnumbered Center"/><w:basedOn w:val="Heading1Unnumbered"/><w:next w:val="Normal"/><w:qFormat/>
+<w:pPr><w:jc w:val="center"/></w:pPr></w:style>""",
     # real TABLE style (the old "Table" in the reference was a paragraph style): black single borders
     "Table": f"""<w:style w:type="table" w:customStyle="1" w:styleId="Table"><w:name w:val="Table"/><w:basedOn w:val="TableNormal"/><w:uiPriority w:val="59"/>
 <w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>{BORDER("top")}{BORDER("left")}{BORDER("bottom")}{BORDER("right")}{BORDER("insideH")}{BORDER("insideV")}</w:tblBorders>

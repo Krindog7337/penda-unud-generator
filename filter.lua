@@ -198,6 +198,38 @@ local function toc_blocks(meta)
   }
 end
 
+local function page_break()
+  return raw(PAGE_BREAK)
+end
+
+local function is_tex_newpage(format, text)
+  return (format == "tex" or format == "latex")
+    and (text:match("^%s*\\newpage%s*$") or text:match("^%s*\\pagebreak%s*$")) ~= nil
+end
+
+local function extract_single_newpage(inlines)
+  local found = false
+  for _, item in ipairs(inlines) do
+    if item.t == "RawInline" and is_tex_newpage(item.format, item.text) then
+      if found then return false end
+      found = true
+    elseif item.t ~= "Space" and item.t ~= "SoftBreak" and item.t ~= "LineBreak" then
+      return false
+    end
+  end
+  return found
+end
+
+local function replace_inline_newpage(blk)
+  return blk:walk({
+    RawInline = function(el)
+      if is_tex_newpage(el.format, el.text) then
+        return pandoc.RawInline("openxml", '<w:r><w:br w:type="page"/></w:r>')
+      end
+    end
+  })
+end
+
 ------------------------------------------------------------------- main
 -- one empty paragraph in Normal style
 local SPACER = [[<w:p><w:pPr><w:pStyle w:val="Normal"/></w:pPr></w:p>]]
@@ -240,10 +272,16 @@ function Pandoc(doc)
       end
       last_level = blk.level
       if blk.level == 1 and blk.classes:includes("unnumbered") then
+        -- {- .center} / {- align=center}; no option = plain "Heading 1 Unnumbered"
+        local style = "Heading 1 Unnumbered"
+        local align = blk.attributes["align"]
+        if blk.classes:includes("center") or align == "center" then
+          style = "Heading 1 Unnumbered Center"
+        end
         push(pandoc.Div({ pandoc.Para(blk.content) },
-                        pandoc.Attr(blk.identifier, {}, { ["custom-style"] = "Heading 1 Unnumbered" })))
+                        pandoc.Attr(blk.identifier, {}, { ["custom-style"] = style })))
       else
-      push(blk)
+        push(blk)
       end
 
     elseif blk.t == "CodeBlock" then
@@ -300,11 +338,20 @@ function Pandoc(doc)
       push(blk)
       after_table = true
 
+    elseif blk.t == "RawBlock" and is_tex_newpage(blk.format, blk.text) then
+      push(page_break())
+      last_level = nil
+
+    elseif blk.t == "Para" and extract_single_newpage(blk.content) then
+      push(page_break())
+      last_level = nil
+
     elseif blk.t == "BulletList" or blk.t == "OrderedList" then
       -- Plain items would get the table-cell style "Compact"; Para gets the normal body style
       push(blk:walk({ Plain = function(p) return pandoc.Para(p.content) end }))
 
     else
+      blk = replace_inline_newpage(blk)
       if prev_was_table and blk.t == "Para" then
         -- first paragraph after a table: 1.5 lines space before ("After Table" style)
         push(pandoc.Div({ blk }, pandoc.Attr("", {}, { ["custom-style"] = "After Table" })))
