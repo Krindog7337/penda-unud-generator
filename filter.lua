@@ -239,7 +239,12 @@ function Pandoc(doc)
         spacer()
       end
       last_level = blk.level
+      if blk.level == 1 and blk.classes:includes("unnumbered") then
+        push(pandoc.Div({ pandoc.Para(blk.content) },
+                        pandoc.Attr(blk.identifier, {}, { ["custom-style"] = "Heading 1 Unnumbered" })))
+      else
       push(blk)
+      end
 
     elseif blk.t == "CodeBlock" then
       local cap = blk.attributes["caption"]

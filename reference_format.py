@@ -66,6 +66,9 @@ NEW_STYLES = {
     "SourceCode": """<w:style w:type="paragraph" w:customStyle="1" w:styleId="SourceCode"><w:name w:val="Source Code"/><w:basedOn w:val="Normal"/><w:link w:val="VerbatimChar"/>
 <w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:wordWrap w:val="off"/></w:pPr>
 <w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:sz w:val="20"/></w:rPr></w:style>""",
+    # unnumbered level-1 heading (e.g. `# DAFTAR PUSTAKA {-}`): same as Heading1 without number or indent
+    "Heading1Unnumbered": """<w:style w:type="paragraph" w:customStyle="1" w:styleId="Heading1Unnumbered"><w:name w:val="Heading 1 Unnumbered"/><w:basedOn w:val="Heading1"/><w:next w:val="Normal"/><w:qFormat/>
+<w:pPr><w:numPr><w:numId w:val="0"/></w:numPr><w:ind w:left="0" w:hanging="0"/></w:pPr></w:style>""",
     # real TABLE style (the old "Table" in the reference was a paragraph style): black single borders
     "Table": f"""<w:style w:type="table" w:customStyle="1" w:styleId="Table"><w:name w:val="Table"/><w:basedOn w:val="TableNormal"/><w:uiPriority w:val="59"/>
 <w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>{BORDER("top")}{BORDER("left")}{BORDER("bottom")}{BORDER("right")}{BORDER("insideH")}{BORDER("insideV")}</w:tblBorders>
